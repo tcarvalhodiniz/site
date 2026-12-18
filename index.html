@@ -277,12 +277,15 @@
 
         .tech-powerbi { background: #fff3cd; color: #856404; }
         .tech-python { background: #d1ecf1; color: #0c5460; }
+        .tech-looker { background: #e0ebff; color: #1a4fa3; }
 
         .dashboard-frame {
             position: relative;
             width: 100%;
             aspect-ratio: 16 / 9;
         }
+
+        .dashboard-frame-looker { aspect-ratio: 5 / 4; }
 
         .dashboard-frame iframe {
             position: absolute;
@@ -568,6 +571,29 @@
                     loading="lazy"
                     frameborder="0"
                     allowFullScreen="true">
+                </iframe>
+            </div>
+        </div>
+
+        <div class="dashboard-card">
+            <div class="dashboard-card-header">
+                <div class="dashboard-card-info">
+                    <div class="dashboard-icon">📈</div>
+                    <div>
+                        <div class="dashboard-card-title">Selic, inflação e juro real</div>
+                        <div class="dashboard-card-sub">Histórico desde 2000 · dados do Banco Central</div>
+                    </div>
+                </div>
+                <span class="tech-badge tech-looker">Looker Studio</span>
+            </div>
+            <div class="dashboard-frame dashboard-frame-looker">
+                <iframe
+                    title="Dashboard_Selic"
+                    src="https://datastudio.google.com/embed/reporting/716439c6-cbe8-4bd3-8e0e-943cf4bfbe8f/page/TlJ0C"
+                    loading="lazy"
+                    frameborder="0"
+                    allowfullscreen
+                    sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox">
                 </iframe>
             </div>
         </div>
