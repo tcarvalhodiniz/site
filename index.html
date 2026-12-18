@@ -383,6 +383,46 @@
             font-weight: 500;
         }
 
+        /* ── Project Cards (projetos reais) ── */
+        .project-label {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--accent-hover);
+            background: #dbeafe;
+            padding: 0.3rem 0.7rem;
+            border-radius: 100px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 1rem;
+        }
+
+        .project-card p + p { margin-top: 0.75rem; }
+
+        .project-card .project-result {
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        .project-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.25rem;
+            margin-top: 1.25rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .project-links a {
+            color: var(--accent);
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .project-links a:hover { color: var(--accent-hover); }
+
         /* ── Footer ── */
         footer {
             background: var(--bg-primary);
@@ -518,14 +558,20 @@
         <p class="section-desc">Estudos analíticos com foco em exploração de dados e geração de insights.</p>
 
         <div class="wip-grid">
-            <div class="wip-card">
-                <span class="wip-badge">Em breve</span>
-                <h3>Análise Exploratória de Dados</h3>
-                <p>Investigação aprofundada de datasets reais com estatísticas descritivas, visualizações e identificação de padrões.</p>
+            <div class="wip-card project-card">
+                <span class="project-label">Análise exploratória</span>
+                <h3>Diagnóstico de NPS em e&#8209;commerce</h3>
+                <p>Análise de 2.500 pedidos para entender o que derruba a satisfação do cliente. O NPS ficou em -80, com 84% de detratores.</p>
+                <p class="project-result">O atraso na entrega é o fator mais crítico, com correlação de -0,60 com o NPS. O perfil do cliente não explica a variação, o que aponta para um problema na operação.</p>
                 <div class="wip-tags">
                     <span class="wip-tag">Python</span>
                     <span class="wip-tag">Pandas</span>
                     <span class="wip-tag">Matplotlib</span>
+                    <span class="wip-tag">Seaborn</span>
+                </div>
+                <div class="project-links">
+                    <a href="https://github.com/tcarvalhodiniz/tech-challenge-fase_1_nps-fiap" target="_blank" rel="noopener noreferrer">Código no GitHub →</a>
+                    <a href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fraw.githubusercontent.com%2Ftcarvalhodiniz%2Ftech-challenge-fase_1_nps-fiap%2Fmain%2Freports%2FApresenta%25C3%25A7%25C3%25A3o_Desafio.pptx" target="_blank" rel="noopener noreferrer">Apresentação →</a>
                 </div>
             </div>
             <div class="wip-card">
@@ -550,34 +596,36 @@
         <p class="section-desc">Modelos preditivos e algoritmos de machine learning aplicados a problemas reais.</p>
 
         <div class="wip-grid">
-            <div class="wip-card">
-                <span class="wip-badge">Em breve</span>
-                <h3>Modelo de Previsão de Vendas</h3>
-                <p>Modelo de séries temporais para previsão de demanda utilizando técnicas de machine learning supervisionado.</p>
+            <div class="wip-card project-card">
+                <span class="project-label">Machine Learning · MLOps</span>
+                <h3>Passos Mágicos: risco de Quartzo</h3>
+                <p>Pipeline de machine learning de ponta a ponta na Databricks. A partir dos indicadores de um aluno em um ano, estima a chance de ele chegar ao nível mais baixo (pedra Quartzo) no ano seguinte. Treino registrado no MLflow, modelo versionado no Unity Catalog, endpoint REST e app de consulta.</p>
+                <p class="project-result">No teste, com um ano que o modelo não viu no treino, a lista dos 20% de maior risco capta 67 de cada 100 alunos que chegaram a Quartzo.</p>
                 <div class="wip-tags">
-                    <span class="wip-tag">Scikit-learn</span>
-                    <span class="wip-tag">XGBoost</span>
-                    <span class="wip-tag">Time Series</span>
-                </div>
-            </div>
-            <div class="wip-card">
-                <span class="wip-badge">Em breve</span>
-                <h3>Classificação com NLP</h3>
-                <p>Classificação automática de textos utilizando processamento de linguagem natural e deep learning.</p>
-                <div class="wip-tags">
-                    <span class="wip-tag">NLP</span>
-                    <span class="wip-tag">TensorFlow</span>
-                    <span class="wip-tag">Transformers</span>
-                </div>
-            </div>
-            <div class="wip-card">
-                <span class="wip-badge">Em breve</span>
-                <h3>Segmentação de Clientes</h3>
-                <p>Aplicação de clustering não-supervisionado para identificar perfis de clientes e personalizar estratégias.</p>
-                <div class="wip-tags">
-                    <span class="wip-tag">K-Means</span>
-                    <span class="wip-tag">PCA</span>
                     <span class="wip-tag">Python</span>
+                    <span class="wip-tag">scikit-learn</span>
+                    <span class="wip-tag">MLflow</span>
+                    <span class="wip-tag">Databricks</span>
+                    <span class="wip-tag">Unity Catalog</span>
+                </div>
+                <div class="project-links">
+                    <a href="https://github.com/tcarvalhodiniz/tech-challenge-fase5" target="_blank" rel="noopener noreferrer">Código no GitHub →</a>
+                </div>
+            </div>
+            <div class="wip-card project-card">
+                <span class="project-label">Machine Learning · Educação</span>
+                <h3>Predição de alfabetização no Brasil</h3>
+                <p>Modelo que estima se uma criança será alfabetizada ao fim do 2º ano, a partir de indicadores do município e do estado. Usa os microdados do INEP, com 3,9 milhões de alunos, e dados organizados no BigQuery.</p>
+                <p class="project-result">ROC-AUC de 0,66 no teste. Com o limiar ajustado, o modelo encontra 74% das crianças em risco, e o histórico do município é o fator que mais pesa.</p>
+                <div class="wip-tags">
+                    <span class="wip-tag">Python</span>
+                    <span class="wip-tag">BigQuery</span>
+                    <span class="wip-tag">Gradient Boosting</span>
+                    <span class="wip-tag">SHAP</span>
+                </div>
+                <div class="project-links">
+                    <a href="https://github.com/tcarvalhodiniz/tech-challenge-fase3" target="_blank" rel="noopener noreferrer">Código no GitHub →</a>
+                    <a href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fraw.githubusercontent.com%2Ftcarvalhodiniz%2Ftech-challenge-fase3%2Fmain%2Fdocs%2Fapresentacao.pptx" target="_blank" rel="noopener noreferrer">Apresentação →</a>
                 </div>
             </div>
         </div>
@@ -589,37 +637,26 @@
             <span class="section-number">04</span>
             <h2 class="section-title">AI & Automação</h2>
         </div>
-        <p class="section-desc">Soluções inteligentes com IA generativa, automação de workflows e agentes autônomos.</p>
+        <p class="section-desc">Soluções com IA generativa aplicadas a problemas de dados.</p>
 
         <div class="wip-grid">
-            <div class="wip-card">
-                <span class="wip-badge">Em breve</span>
-                <h3>Automação com n8n</h3>
-                <p>Workflows automatizados integrando APIs, bancos de dados e ferramentas de IA para processos end-to-end.</p>
+            <div class="wip-card project-card">
+                <span class="project-label">NLP · IA Generativa</span>
+                <h3>Voice of Customer com RAG</h3>
+                <p>Assistente que responde perguntas em linguagem natural sobre cerca de 36 mil avaliações de clientes da Olist e mostra as avaliações usadas em cada resposta. Quando não há evidência suficiente, ele diz que não encontrou.</p>
+                <p class="project-result">Em 40 perguntas novas, 74 de 75 conclusões ficaram sustentadas pelas evidências citadas, e todas as perguntas fora do escopo foram recusadas.</p>
                 <div class="wip-tags">
-                    <span class="wip-tag">n8n</span>
-                    <span class="wip-tag">APIs</span>
-                    <span class="wip-tag">Webhooks</span>
-                </div>
-            </div>
-            <div class="wip-card">
-                <span class="wip-badge">Em breve</span>
-                <h3>AI-Assisted Development</h3>
-                <p>Projetos construídos com Cursor AI e assistentes de código, demonstrando produtividade com ferramentas AI-first.</p>
-                <div class="wip-tags">
-                    <span class="wip-tag">Cursor AI</span>
-                    <span class="wip-tag">LLMs</span>
-                    <span class="wip-tag">Prompt Engineering</span>
-                </div>
-            </div>
-            <div class="wip-card">
-                <span class="wip-badge">Em breve</span>
-                <h3>Agentes Inteligentes</h3>
-                <p>Agentes autônomos que combinam LLMs com ferramentas externas para resolver tarefas complexas de dados.</p>
-                <div class="wip-tags">
-                    <span class="wip-tag">LangChain</span>
-                    <span class="wip-tag">OpenAI</span>
+                    <span class="wip-tag">Python</span>
                     <span class="wip-tag">RAG</span>
+                    <span class="wip-tag">FAISS</span>
+                    <span class="wip-tag">BM25</span>
+                    <span class="wip-tag">LangChain</span>
+                    <span class="wip-tag">Gemini</span>
+                    <span class="wip-tag">Streamlit</span>
+                </div>
+                <div class="project-links">
+                    <a href="https://github.com/tcarvalhodiniz/tech-challenge-fase4" target="_blank" rel="noopener noreferrer">Código no GitHub →</a>
+                    <a href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fraw.githubusercontent.com%2Ftcarvalhodiniz%2Ftech-challenge-fase4%2Fmain%2Fdocs%2Fapresentacao.pptx" target="_blank" rel="noopener noreferrer">Apresentação →</a>
                 </div>
             </div>
         </div>
