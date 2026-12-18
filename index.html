@@ -228,6 +228,8 @@
 
         .dashboard-card:hover { box-shadow: var(--shadow-lg); }
 
+        .dashboard-card + .dashboard-card { margin-top: 2rem; }
+
         .dashboard-card-header {
             display: flex;
             align-items: center;
@@ -542,6 +544,28 @@
                 <iframe
                     title="Dashboard_Acoes"
                     src="https://app.powerbi.com/view?r=eyJrIjoiNzA1NjYyZDQtYjNkNi00ZGNiLTg2NDAtMWEyZTU1YmNiMTBhIiwidCI6IjI3YWE3NWQ0LWUyNjktNGVmMC04NDAyLTAxYTMxNTEyMDc4ZSJ9"
+                    frameborder="0"
+                    allowFullScreen="true">
+                </iframe>
+            </div>
+        </div>
+
+        <div class="dashboard-card">
+            <div class="dashboard-card-header">
+                <div class="dashboard-card-info">
+                    <div class="dashboard-icon">🏦</div>
+                    <div>
+                        <div class="dashboard-card-title">Juros cobrados pelos bancos</div>
+                        <div class="dashboard-card-sub">Taxas por instituição e tipo de crédito · dados do Banco Central</div>
+                    </div>
+                </div>
+                <span class="tech-badge tech-powerbi">Power BI</span>
+            </div>
+            <div class="dashboard-frame">
+                <iframe
+                    title="Dashboard_Juros"
+                    src="https://app.powerbi.com/view?r=eyJrIjoiYWNiZGU3MzktZmExMy00YzQzLTk2MmYtNTI4YTE3M2QwNDcwIiwidCI6IjI3YWE3NWQ0LWUyNjktNGVmMC04NDAyLTAxYTMxNTEyMDc4ZSJ9"
+                    loading="lazy"
                     frameborder="0"
                     allowFullScreen="true">
                 </iframe>
