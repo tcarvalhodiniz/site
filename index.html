@@ -654,28 +654,6 @@
                     <a href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fraw.githubusercontent.com%2Ftcarvalhodiniz%2Ftech-challenge-alfabetizacao%2Fmain%2Fdocs%2Fapresentacao.pptx" target="_blank" rel="noopener noreferrer">Apresentação →</a>
                 </div>
             </div>
-            <div class="wip-card project-card">
-                <span class="project-label">Carga automática · Camadas</span>
-                <h3>Cargas diárias dos painéis</h3>
-                <p>Os três painéis deste site se atualizam sozinhos. Todo dia útil, o GitHub Actions roda um script Python para cada fonte e grava os dados no Neon (PostgreSQL).</p>
-                <div class="layer-flow">
-                    <span class="layer layer-src">Yahoo · B3 · Bacen</span><span class="layer-arrow">→</span>
-                    <span class="layer layer-prata">Prata · tabelas tratadas</span><span class="layer-arrow">→</span>
-                    <span class="layer layer-gold">Gold · views do painel</span><span class="layer-arrow">→</span>
-                    <span class="layer layer-use">Power BI + Data Studio</span>
-                </div>
-                <p class="project-result">Cada carga roda numa transação: se algo falhar, o banco fica como estava e chega um e-mail avisando. O bruto não é guardado, porque a fonte é relida a cada execução.</p>
-                <div class="wip-tags">
-                    <span class="wip-tag">Python</span>
-                    <span class="wip-tag">SQL</span>
-                    <span class="wip-tag">PostgreSQL</span>
-                    <span class="wip-tag">Neon</span>
-                    <span class="wip-tag">GitHub Actions</span>
-                </div>
-                <div class="project-links">
-                    <a href="#dashboards">Ver os painéis →</a>
-                </div>
-            </div>
         </div>
     </section>
 
