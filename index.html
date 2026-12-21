@@ -446,6 +446,9 @@
         .layer-gold { background: #fdf0c4; color: #7a5a00; }
         .layer-use { background: #dbeafe; color: #1d4ed8; }
         .layer-arrow { color: #94a3b8; }
+        .layer-step { display: inline-flex; align-items: center; gap: 0.35rem; white-space: nowrap; }
+
+        .wip-grid > .wip-card:only-child { grid-column: 1 / -1; max-width: 820px; }
 
         /* ── Footer ── */
         footer {
@@ -633,11 +636,11 @@
                 <h3>Pipeline do Indicador Criança Alfabetizada</h3>
                 <p>Pipeline em nuvem que integra 6 bases públicas de educação: metas nacionais, estaduais e municipais, cadastro de municípios e dados de alunos. O histórico entra em lote e as novas medições entram por streaming.</p>
                 <div class="layer-flow">
-                    <span class="layer layer-src">Fontes</span><span class="layer-arrow">→</span>
-                    <span class="layer layer-bronze">Bronze · bruto</span><span class="layer-arrow">→</span>
-                    <span class="layer layer-prata">Silver · limpo e integrado</span><span class="layer-arrow">→</span>
-                    <span class="layer layer-gold">Gold · meta × realizado</span><span class="layer-arrow">→</span>
-                    <span class="layer layer-use">BigQuery + Looker</span>
+                    <span class="layer layer-src">Fontes</span>
+                    <span class="layer-step"><span class="layer-arrow">→</span><span class="layer layer-bronze">Bronze · bruto</span></span>
+                    <span class="layer-step"><span class="layer-arrow">→</span><span class="layer layer-prata">Silver · limpo e integrado</span></span>
+                    <span class="layer-step"><span class="layer-arrow">→</span><span class="layer layer-gold">Gold · meta × realizado</span></span>
+                    <span class="layer-step"><span class="layer-arrow">→</span><span class="layer layer-use">BigQuery + Looker</span></span>
                 </div>
                 <p class="project-result">Dados inválidos vão para uma quarentena em vez de chegar à Gold. Uma execução completa lê cerca de 272 MB no BigQuery e custa US$ 0,0017, medido com dry-run.</p>
                 <div class="wip-tags">
