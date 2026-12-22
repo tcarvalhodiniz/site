@@ -3,14 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfólio | Thiago Diniz — Data & AI</title>
-    <meta name="description" content="Portfólio de Data Analytics e AI de Thiago Corrêa Carvalho Diniz. Dashboards interativos, análises de dados e modelos de Data Science.">
+    <title>Thiago Diniz | Dados e Negócios · Portfólio</title>
+    <meta name="description" content="Portfólio de Thiago Corrêa Carvalho Diniz, analista de dados e negócios em cartões e meios de pagamento. Dashboards, engenharia de dados, análises e modelos de Data Science.">
 
     <!-- Open Graph (preview no LinkedIn, WhatsApp, etc) -->
-    <meta property="og:title" content="Portfólio | Thiago Diniz — Data & AI">
-    <meta property="og:description" content="Dashboards interativos, análises de dados e modelos de Data Science.">
+    <meta property="og:title" content="Thiago Diniz | Dados e Negócios em Cartões e Pagamentos">
+    <meta property="og:description" content="Dashboards interativos, engenharia de dados, análises e modelos de Data Science.">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://www.thiagocarvalhodiniz.com.br">
+    <meta property="og:url" content="https://www.thiagocarvalhodiniz.com.br/">
+    <meta property="og:image" content="https://www.thiagocarvalhodiniz.com.br/img/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
 
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='3' y='18' width='6' height='11' rx='1' fill='%233b82f6'/><rect x='13' y='10' width='6' height='19' rx='1' fill='%238b5cf6'/><rect x='23' y='3' width='6' height='26' rx='1' fill='%2310b981'/></svg>">
@@ -141,7 +145,7 @@
 
         .hero-content {
             position: relative;
-            max-width: 700px;
+            max-width: 860px;
             margin: 0 auto;
         }
 
@@ -153,18 +157,52 @@
             line-height: 1.1;
         }
 
-        .hero .subtitle {
-            font-size: 1.15rem;
-            color: var(--text-secondary);
+        .hero .headline {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #60a5fa;
             margin-top: 1rem;
+            line-height: 1.35;
+        }
+
+        .headline span { display: inline-block; }
+
+        .hero .subtitle {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            margin: 0.75rem auto 0;
+            max-width: 620px;
             font-weight: 400;
         }
+
+        .hero-actions {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 1.75rem;
+        }
+
+        .btn {
+            padding: 0.65rem 1.4rem;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.2);
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background 0.2s, border-color 0.2s;
+        }
+
+        .btn:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.4); }
+        .btn-primary { background: var(--accent-hover); border-color: var(--accent-hover); }
+        .btn-primary:hover { background: #1d4ed8; border-color: #1d4ed8; }
 
         .hero-tags {
             display: flex;
             justify-content: center;
             gap: 0.5rem;
-            margin-top: 2rem;
+            margin-top: 1.75rem;
             flex-wrap: wrap;
         }
 
@@ -234,9 +272,28 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 1rem;
             padding: 1rem 1.5rem;
             border-bottom: 1px solid var(--border);
         }
+
+        .dashboard-card-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-shrink: 0;
+        }
+
+        .open-full {
+            color: var(--accent-hover);
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .open-full:hover { text-decoration: underline; }
+
+        .dashboard-preview { display: none; text-decoration: none; }
 
         .dashboard-card-info {
             display: flex;
@@ -253,6 +310,7 @@
             align-items: center;
             justify-content: center;
             font-size: 1.1rem;
+            flex-shrink: 0;
         }
 
         .dashboard-card-title {
@@ -273,6 +331,7 @@
             border-radius: 4px;
             text-transform: uppercase;
             letter-spacing: 0.05em;
+            white-space: nowrap;
         }
 
         .tech-powerbi { background: #fff3cd; color: #856404; }
@@ -300,7 +359,7 @@
         /* ── WIP Cards ── */
         .wip-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
             gap: 1.5rem;
         }
 
@@ -448,7 +507,19 @@
         .layer-arrow { color: #94a3b8; }
         .layer-step { display: inline-flex; align-items: center; gap: 0.35rem; white-space: nowrap; }
 
-        .wip-grid > .wip-card:only-child { grid-column: 1 / -1; max-width: 820px; }
+        /* Card sozinho na seção ocupa a largura toda, em duas colunas */
+        .card-side > p:first-child { margin-top: 0.75rem; }
+
+        @media (min-width: 1024px) {
+            .wip-grid > .wip-card:only-child {
+                display: grid;
+                grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+                column-gap: 3rem;
+                align-items: center;
+            }
+
+            .wip-grid > .wip-card:only-child .card-side > p:first-child { margin-top: 0; }
+        }
 
         /* ── Footer ── */
         footer {
@@ -485,11 +556,31 @@
         @media (max-width: 768px) {
             .hero { padding: 8rem 1.5rem 3rem; }
             .hero h1 { font-size: 2rem; }
-            .hero .subtitle { font-size: 1rem; }
+            .hero .headline { font-size: 1.1rem; }
+            .headline span { display: block; }
+            .headline .sep { display: none; }
+            .hero .subtitle { font-size: 0.95rem; }
             .section { padding: 3rem 1rem; }
             .section-title { font-size: 1.35rem; }
-            .dashboard-frame { aspect-ratio: 4 / 3; }
             .wip-grid { grid-template-columns: 1fr; }
+            .wip-card { padding: 1.5rem; }
+
+            /* No celular o painel embutido fica ilegível: mostra a prévia */
+            .dashboard-frame, .open-full { display: none; }
+            .dashboard-card-header { padding: 0.85rem 1rem; }
+            .dashboard-preview { display: block; }
+            .dashboard-preview img { display: block; width: 100%; height: auto; }
+            .preview-btn {
+                display: block;
+                margin: 0.75rem;
+                padding: 0.75rem 1rem;
+                border-radius: 8px;
+                background: var(--accent-hover);
+                color: #fff;
+                text-align: center;
+                font-size: 0.9rem;
+                font-weight: 600;
+            }
 
             .nav-links {
                 display: none;
@@ -530,19 +621,22 @@
     <section class="hero">
         <div class="hero-content">
             <h1>Thiago Corrêa Carvalho Diniz</h1>
-            <p class="subtitle">Pós-graduando em AI Scientist | Data Analytics Portfolio</p>
+            <p class="headline"><span>Analista de Dados e Negócios</span> <span class="sep">·</span> <span>Cartões e meios de pagamento</span></p>
+            <p class="subtitle">13 anos em dados e negócios, os últimos 7 em cartões e pagamentos (C6&nbsp;Bank, Mercado&nbsp;Pago e PicPay). Pós-graduando em AI&nbsp;Scientist.</p>
+            <div class="hero-actions">
+                <a class="btn btn-primary" href="https://www.linkedin.com/in/thcarvalhodiniz/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a class="btn" href="mailto:th.carvalhodiniz@gmail.com">Email</a>
+                <a class="btn" href="https://github.com/tcarvalhodiniz" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
             <div class="hero-tags">
-                <span class="hero-tag">AI First</span>
+                <span class="hero-tag">SQL</span>
+                <span class="hero-tag">Python</span>
                 <span class="hero-tag">Power BI</span>
                 <span class="hero-tag">Tableau</span>
                 <span class="hero-tag">Data Studio</span>
-                <span class="hero-tag">Python</span>
-                <span class="hero-tag">Machine Learning</span>
-                <span class="hero-tag">SQL</span>
                 <span class="hero-tag">BigQuery</span>
                 <span class="hero-tag">Databricks</span>
-                <span class="hero-tag">n8n</span>
-                <span class="hero-tag">Cursor AI</span>
+                <span class="hero-tag">Machine Learning</span>
             </div>
         </div>
     </section>
@@ -560,20 +654,27 @@
                 <div class="dashboard-card-info">
                     <div class="dashboard-icon">📊</div>
                     <div>
-                        <div class="dashboard-card-title">Dashboard de Ações</div>
-                        <div class="dashboard-card-sub">Análise do mercado financeiro</div>
+                        <div class="dashboard-card-title">Ações de bancos digitais e tradicionais</div>
+                        <div class="dashboard-card-sub">Itaú, Bradesco, Nubank e Inter&nbsp;· retorno e risco desde 2024</div>
                     </div>
                 </div>
-                <span class="tech-badge tech-powerbi">Power BI</span>
+                <div class="dashboard-card-actions">
+                    <a class="open-full" href="https://app.powerbi.com/view?r=eyJrIjoiNzA1NjYyZDQtYjNkNi00ZGNiLTg2NDAtMWEyZTU1YmNiMTBhIiwidCI6IjI3YWE3NWQ0LWUyNjktNGVmMC04NDAyLTAxYTMxNTEyMDc4ZSJ9" target="_blank" rel="noopener noreferrer">Tela cheia ↗</a>
+                    <span class="tech-badge tech-powerbi">Power BI</span>
+                </div>
             </div>
             <div class="dashboard-frame">
                 <iframe
                     title="Dashboard_Acoes"
-                    src="https://app.powerbi.com/view?r=eyJrIjoiNzA1NjYyZDQtYjNkNi00ZGNiLTg2NDAtMWEyZTU1YmNiMTBhIiwidCI6IjI3YWE3NWQ0LWUyNjktNGVmMC04NDAyLTAxYTMxNTEyMDc4ZSJ9"
+                    data-src="https://app.powerbi.com/view?r=eyJrIjoiNzA1NjYyZDQtYjNkNi00ZGNiLTg2NDAtMWEyZTU1YmNiMTBhIiwidCI6IjI3YWE3NWQ0LWUyNjktNGVmMC04NDAyLTAxYTMxNTEyMDc4ZSJ9"
                     frameborder="0"
                     allowFullScreen="true">
                 </iframe>
             </div>
+            <a class="dashboard-preview" href="https://app.powerbi.com/view?r=eyJrIjoiNzA1NjYyZDQtYjNkNi00ZGNiLTg2NDAtMWEyZTU1YmNiMTBhIiwidCI6IjI3YWE3NWQ0LWUyNjktNGVmMC04NDAyLTAxYTMxNTEyMDc4ZSJ9" target="_blank" rel="noopener noreferrer">
+                <img src="img/painel-acoes.jpg" alt="Prévia do painel de ações de bancos" width="1082" height="609" loading="lazy">
+                <span class="preview-btn">Abrir painel em tela cheia ↗</span>
+            </a>
         </div>
 
         <div class="dashboard-card">
@@ -582,20 +683,27 @@
                     <div class="dashboard-icon">🏦</div>
                     <div>
                         <div class="dashboard-card-title">Juros cobrados pelos bancos</div>
-                        <div class="dashboard-card-sub">Taxas por instituição e tipo de crédito · dados do Banco Central</div>
+                        <div class="dashboard-card-sub">Taxas por instituição e tipo de crédito&nbsp;· dados do Banco Central</div>
                     </div>
                 </div>
-                <span class="tech-badge tech-powerbi">Power BI</span>
+                <div class="dashboard-card-actions">
+                    <a class="open-full" href="https://app.powerbi.com/view?r=eyJrIjoiYWNiZGU3MzktZmExMy00YzQzLTk2MmYtNTI4YTE3M2QwNDcwIiwidCI6IjI3YWE3NWQ0LWUyNjktNGVmMC04NDAyLTAxYTMxNTEyMDc4ZSJ9" target="_blank" rel="noopener noreferrer">Tela cheia ↗</a>
+                    <span class="tech-badge tech-powerbi">Power BI</span>
+                </div>
             </div>
             <div class="dashboard-frame">
                 <iframe
                     title="Dashboard_Juros"
-                    src="https://app.powerbi.com/view?r=eyJrIjoiYWNiZGU3MzktZmExMy00YzQzLTk2MmYtNTI4YTE3M2QwNDcwIiwidCI6IjI3YWE3NWQ0LWUyNjktNGVmMC04NDAyLTAxYTMxNTEyMDc4ZSJ9"
+                    data-src="https://app.powerbi.com/view?r=eyJrIjoiYWNiZGU3MzktZmExMy00YzQzLTk2MmYtNTI4YTE3M2QwNDcwIiwidCI6IjI3YWE3NWQ0LWUyNjktNGVmMC04NDAyLTAxYTMxNTEyMDc4ZSJ9"
                     loading="lazy"
                     frameborder="0"
                     allowFullScreen="true">
                 </iframe>
             </div>
+            <a class="dashboard-preview" href="https://app.powerbi.com/view?r=eyJrIjoiYWNiZGU3MzktZmExMy00YzQzLTk2MmYtNTI4YTE3M2QwNDcwIiwidCI6IjI3YWE3NWQ0LWUyNjktNGVmMC04NDAyLTAxYTMxNTEyMDc4ZSJ9" target="_blank" rel="noopener noreferrer">
+                <img src="img/painel-juros.jpg" alt="Prévia do painel de juros cobrados pelos bancos" width="1082" height="609" loading="lazy">
+                <span class="preview-btn">Abrir painel em tela cheia ↗</span>
+            </a>
         </div>
 
         <div class="dashboard-card">
@@ -604,21 +712,28 @@
                     <div class="dashboard-icon">📈</div>
                     <div>
                         <div class="dashboard-card-title">Selic, inflação e juro real</div>
-                        <div class="dashboard-card-sub">Histórico desde 2000 · dados do Banco Central</div>
+                        <div class="dashboard-card-sub">Histórico desde 2000&nbsp;· dados do Banco Central</div>
                     </div>
                 </div>
-                <span class="tech-badge tech-looker">Data Studio</span>
+                <div class="dashboard-card-actions">
+                    <a class="open-full" href="https://datastudio.google.com/embed/reporting/716439c6-cbe8-4bd3-8e0e-943cf4bfbe8f/page/TlJ0C" target="_blank" rel="noopener noreferrer">Tela cheia ↗</a>
+                    <span class="tech-badge tech-looker">Data Studio</span>
+                </div>
             </div>
             <div class="dashboard-frame dashboard-frame-looker">
                 <iframe
                     title="Dashboard_Selic"
-                    src="https://datastudio.google.com/embed/reporting/716439c6-cbe8-4bd3-8e0e-943cf4bfbe8f/page/TlJ0C"
+                    data-src="https://datastudio.google.com/embed/reporting/716439c6-cbe8-4bd3-8e0e-943cf4bfbe8f/page/TlJ0C"
                     loading="lazy"
                     frameborder="0"
                     allowfullscreen
                     sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox">
                 </iframe>
             </div>
+            <a class="dashboard-preview" href="https://datastudio.google.com/embed/reporting/716439c6-cbe8-4bd3-8e0e-943cf4bfbe8f/page/TlJ0C" target="_blank" rel="noopener noreferrer">
+                <img src="img/painel-selic.jpg" alt="Prévia do painel de Selic, inflação e juro real" width="1082" height="798" loading="lazy">
+                <span class="preview-btn">Abrir painel em tela cheia ↗</span>
+            </a>
         </div>
     </section>
 
@@ -632,29 +747,33 @@
 
         <div class="wip-grid">
             <div class="wip-card project-card">
-                <span class="project-label">Arquitetura medalhão</span>
-                <h3>Pipeline do Indicador Criança Alfabetizada</h3>
-                <p>Pipeline em nuvem que integra 6 bases públicas de educação: metas nacionais, estaduais e municipais, cadastro de municípios e dados de alunos. O histórico entra em lote e as novas medições entram por streaming.</p>
-                <div class="layer-flow">
-                    <span class="layer layer-src">Fontes</span>
-                    <span class="layer-step"><span class="layer-arrow">→</span><span class="layer layer-bronze">Bronze · bruto</span></span>
-                    <span class="layer-step"><span class="layer-arrow">→</span><span class="layer layer-prata">Silver · limpo e integrado</span></span>
-                    <span class="layer-step"><span class="layer-arrow">→</span><span class="layer layer-gold">Gold · meta × realizado</span></span>
-                    <span class="layer-step"><span class="layer-arrow">→</span><span class="layer layer-use">BigQuery + Looker</span></span>
+                <div class="card-main">
+                    <span class="project-label">Arquitetura medalhão</span>
+                    <h3>Pipeline do Indicador Criança Alfabetizada</h3>
+                    <p>Pipeline em nuvem que integra 6 bases públicas de educação: metas nacionais, estaduais e municipais, cadastro de municípios e dados de alunos. O histórico entra em lote e as novas medições entram por streaming.</p>
+                    <div class="layer-flow">
+                        <span class="layer layer-src">Fontes</span>
+                        <span class="layer-step"><span class="layer-arrow">→</span><span class="layer layer-bronze">Bronze · bruto</span></span>
+                        <span class="layer-step"><span class="layer-arrow">→</span><span class="layer layer-prata">Silver · limpo e integrado</span></span>
+                        <span class="layer-step"><span class="layer-arrow">→</span><span class="layer layer-gold">Gold · meta × realizado</span></span>
+                        <span class="layer-step"><span class="layer-arrow">→</span><span class="layer layer-use">BigQuery + Data Studio</span></span>
+                    </div>
                 </div>
-                <p class="project-result">Dados inválidos vão para uma quarentena em vez de chegar à Gold. Uma execução completa lê cerca de 272 MB no BigQuery e custa US$ 0,0017, medido com dry-run.</p>
-                <div class="wip-tags">
-                    <span class="wip-tag">PySpark</span>
-                    <span class="wip-tag">Databricks</span>
-                    <span class="wip-tag">Delta Lake</span>
-                    <span class="wip-tag">Structured Streaming</span>
-                    <span class="wip-tag">BigQuery</span>
-                    <span class="wip-tag">Looker Studio</span>
-                </div>
-                <div class="project-links">
-                    <a href="https://github.com/tcarvalhodiniz/tech-challenge-alfabetizacao" target="_blank" rel="noopener noreferrer">Código no GitHub →</a>
-                    <a href="https://datastudio.google.com/reporting/98ab3664-b93d-46d5-a597-1cc1dbb26f27" target="_blank" rel="noopener noreferrer">Dashboard →</a>
-                    <a href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fraw.githubusercontent.com%2Ftcarvalhodiniz%2Ftech-challenge-alfabetizacao%2Fmain%2Fdocs%2Fapresentacao.pptx" target="_blank" rel="noopener noreferrer">Apresentação →</a>
+                <div class="card-side">
+                    <p class="project-result">Dados inválidos vão para uma quarentena em vez de chegar à Gold. Uma execução completa lê cerca de 272 MB no BigQuery e custa US$ 0,0017, medido com dry-run.</p>
+                    <div class="wip-tags">
+                        <span class="wip-tag">PySpark</span>
+                        <span class="wip-tag">Databricks</span>
+                        <span class="wip-tag">Delta Lake</span>
+                        <span class="wip-tag">Structured Streaming</span>
+                        <span class="wip-tag">BigQuery</span>
+                        <span class="wip-tag">Data Studio</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/tcarvalhodiniz/tech-challenge-alfabetizacao" target="_blank" rel="noopener noreferrer">Código no GitHub →</a>
+                        <a href="https://datastudio.google.com/reporting/98ab3664-b93d-46d5-a597-1cc1dbb26f27" target="_blank" rel="noopener noreferrer">Dashboard →</a>
+                        <a href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fraw.githubusercontent.com%2Ftcarvalhodiniz%2Ftech-challenge-alfabetizacao%2Fmain%2Fdocs%2Fapresentacao.pptx" target="_blank" rel="noopener noreferrer">Apresentação →</a>
+                    </div>
                 </div>
             </div>
         </div>
@@ -713,7 +832,7 @@
         <div class="wip-grid">
             <div class="wip-card project-card">
                 <span class="project-label">Machine Learning · MLOps</span>
-                <h3>Passos Mágicos: risco de Quartzo</h3>
+                <h3>Passos Mágicos: previsão de alunos em risco</h3>
                 <p>Pipeline de machine learning de ponta a ponta na Databricks. A partir dos indicadores de um aluno em um ano, estima a chance de ele chegar ao nível mais baixo (pedra Quartzo) no ano seguinte. Treino registrado no MLflow, modelo versionado no Unity Catalog, endpoint REST e app de consulta.</p>
                 <p class="project-result">No teste, com um ano que o modelo não viu no treino, a lista dos 20% de maior risco capta 67 de cada 100 alunos que chegaram a Quartzo.</p>
                 <div class="wip-tags">
@@ -756,22 +875,26 @@
 
         <div class="wip-grid">
             <div class="wip-card project-card">
-                <span class="project-label">NLP · IA Generativa</span>
-                <h3>Voice of Customer com RAG</h3>
-                <p>Assistente que responde perguntas em linguagem natural sobre cerca de 36 mil avaliações de clientes da Olist e mostra as avaliações usadas em cada resposta. Quando não há evidência suficiente, ele diz que não encontrou.</p>
-                <p class="project-result">Em 40 perguntas novas, 74 de 75 conclusões ficaram sustentadas pelas evidências citadas, e todas as perguntas fora do escopo foram recusadas.</p>
-                <div class="wip-tags">
-                    <span class="wip-tag">Python</span>
-                    <span class="wip-tag">RAG</span>
-                    <span class="wip-tag">FAISS</span>
-                    <span class="wip-tag">BM25</span>
-                    <span class="wip-tag">LangChain</span>
-                    <span class="wip-tag">Gemini</span>
-                    <span class="wip-tag">Streamlit</span>
+                <div class="card-main">
+                    <span class="project-label">NLP · IA Generativa</span>
+                    <h3>Voice of Customer com RAG</h3>
+                    <p>Assistente que responde perguntas em linguagem natural sobre cerca de 36 mil avaliações de clientes da Olist e mostra as avaliações usadas em cada resposta. Quando não há evidência suficiente, ele diz que não encontrou.</p>
                 </div>
-                <div class="project-links">
-                    <a href="https://github.com/tcarvalhodiniz/tech-challenge-fase4" target="_blank" rel="noopener noreferrer">Código no GitHub →</a>
-                    <a href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fraw.githubusercontent.com%2Ftcarvalhodiniz%2Fsite%2Fmain%2Fapresentacoes%2Fvoice-of-customer-rag.pptx" target="_blank" rel="noopener noreferrer">Apresentação →</a>
+                <div class="card-side">
+                    <p class="project-result">Em 40 perguntas novas, 74 de 75 conclusões ficaram sustentadas pelas evidências citadas, e todas as perguntas fora do escopo foram recusadas.</p>
+                    <div class="wip-tags">
+                        <span class="wip-tag">Python</span>
+                        <span class="wip-tag">RAG</span>
+                        <span class="wip-tag">FAISS</span>
+                        <span class="wip-tag">BM25</span>
+                        <span class="wip-tag">LangChain</span>
+                        <span class="wip-tag">Gemini</span>
+                        <span class="wip-tag">Streamlit</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/tcarvalhodiniz/tech-challenge-fase4" target="_blank" rel="noopener noreferrer">Código no GitHub →</a>
+                        <a href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fraw.githubusercontent.com%2Ftcarvalhodiniz%2Fsite%2Fmain%2Fapresentacoes%2Fvoice-of-customer-rag.pptx" target="_blank" rel="noopener noreferrer">Apresentação →</a>
+                    </div>
                 </div>
             </div>
         </div>
@@ -788,6 +911,18 @@
     </footer>
 
     <script>
+        // Os painéis embutidos só carregam em telas largas
+        const telaLarga = window.matchMedia('(min-width: 769px)');
+        function carregarPaineis() {
+            if (!telaLarga.matches) return;
+            document.querySelectorAll('iframe[data-src]').forEach(frame => {
+                frame.src = frame.dataset.src;
+                frame.removeAttribute('data-src');
+            });
+        }
+        carregarPaineis();
+        telaLarga.addEventListener('change', carregarPaineis);
+
         const navbar = document.getElementById('navbar');
         const menuToggle = document.getElementById('menuToggle');
         const navLinks = document.getElementById('navLinks');
